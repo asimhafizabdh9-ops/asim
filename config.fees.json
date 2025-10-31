@@ -1,0 +1,53 @@
+{
+  "fees": [
+    {
+      "fee_type": "buy",
+      "percentage": 0.5,
+      "fixed_amount": 0,
+      "min_fee": 0.1,
+      "max_fee": 1000,
+      "description": "عمولة الشراء"
+    },
+    {
+      "fee_type": "sell",
+      "percentage": 0.5,
+      "fixed_amount": 0,
+      "min_fee": 0.1,
+      "max_fee": 1000,
+      "description": "عمولة البيع"
+    },
+    {
+      "fee_type": "transfer",
+      "percentage": 0.1,
+      "fixed_amount": 0,
+      "min_fee": 0.01,
+      "max_fee": 100,
+      "description": "عمولة التحويل بين العملات"
+    },
+    {
+      "fee_type": "withdrawal",
+      "percentage": 0.2,
+      "fixed_amount": 0,
+      "min_fee": 0.001,
+      "max_fee": 50,
+      "description": "عمولة السحب"
+    }
+  ],
+  "referral": {
+    "bonus_percentage": 5,
+    "bonus_minimum": 10,
+    "description": "5% عمولة على كل معاملة للعائل"
+  },
+  "withdrawal": {
+    "minimum_amount": 10,
+    "maximum_amount": 100000,
+    "daily_limit": 50000,
+    "description": "حدود السحب اليومية"
+  },
+  "deposit": {
+    "minimum_amount": 10,
+    "maximum_amount": 1000000,
+    "confirmation_blocks": 3,
+    "description": "حدود الإيداع"
+  }
+}

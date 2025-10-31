@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة العملات الرقمية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: light dark;
+            font-family: "Cairo", system-ui, sans-serif;
+            --accent: #3a86ff;
+            --accent-soft: rgba(58, 134, 255, 0.12);
+            --bg: #0f172a;
+            --bg-light: #111827;
+            --card: #1e293b;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            background-color: var(--bg);
+            color: var(--text);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(120% 120% at 50% 0%, rgba(58, 134, 255, 0.22), transparent 45%), var(--bg);
+            padding: 2rem clamp(1.5rem, 2.5vw, 3rem);
+            display: grid;
+            gap: clamp(2rem, 2.5vw, 3rem);
+        }
+
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        header h1 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        header h1 span {
+            display: inline-flex;
+            width: clamp(48px, 6vw, 56px);
+            height: clamp(48px, 6vw, 56px);
+            border-radius: 20px;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--accent), #00b4d8);
+            color: white;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+        }
+
+        header button {
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 999px;
+            background: var(--accent);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        header button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(58, 134, 255, 0.25);
+        }
+
+        main {
+            display: grid;
+            gap: clamp(2rem, 4vw, 3.5rem);
+        }
+
+        .hero {
+            display: grid;
+            gap: 1.5rem;
+            background: linear-gradient(145deg, rgba(58, 134, 255, 0.15), rgba(94, 234, 212, 0.12));
+            padding: clamp(1.5rem, 3vw, 2.5rem);
+            border-radius: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 20% 20%, rgba(58, 134, 255, 0.2), transparent 45%);
+            pointer-events: none;
+        }
+
+        .hero h2 {
+            font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+            font-weight: 700;
+            max-width: 28ch;
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: clamp(1rem, 2.2vw, 1.125rem);
+            max-width: 46ch;
+            line-height: 1.7;
+        }
+
+        .metrics {
+            display: grid;
+            gap: 1rem;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        }
+
+        .metric-card {
+            background: var(--card);
+            border-radius: 24px;
+            padding: 1.25rem;
+            display: grid;
+            gap: 0.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .metric-card span {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .metric-card strong {
+            font-size: 1.4rem;
+        }
+
+        .search-area {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .search-input {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: var(--card);
+            border-radius: 999px;
+            padding: 0.35rem 0.75rem 0.35rem 1.25rem;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .search-input input {
+            flex: 1;
+            background: none;
+            border: none;
+            color: inherit;
+            font: inherit;
+            padding: 0.65rem 0;
+            outline: none;
+        }
+
+        .search-input svg {
+            width: 24px;
+            height: 24px;
+            color: var(--muted);
+        }
+
+        .status-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .coins {
+            display: grid;
+            gap: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card);
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: right;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+        }
+
+        th {
+            font-weight: 600;
+            color: var(--muted);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        tbody tr {
+            transition: background 0.2s ease;
+        }
+
+        tbody tr:hover {
+            background: rgba(148, 163, 184, 0.08);
+        }
+
+        .coin {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .coin img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+        }
+
+        .change.up {
+            color: #4ade80;
+        }
+
+        .change.down {
+            color: #f87171;
+        }
+
+        .converter {
+            display: grid;
+            gap: 1rem;
+            background: linear-gradient(145deg, rgba(94, 234, 212, 0.15), rgba(58, 134, 255, 0.12));
+            padding: clamp(1.25rem, 3vw, 2.25rem);
+            border-radius: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .converter form {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .input-group {
+            display: grid;
+            gap: 0.35rem;
+        }
+
+        .input-group label {
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        .input-group input,
+        .input-group select {
+            border: none;
+            border-radius: 16px;
+            padding: 0.75rem 1rem;
+            font: inherit;
+            background: rgba(15, 23, 42, 0.6);
+            color: inherit;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .converter button {
+            justify-self: start;
+            border: none;
+            border-radius: 16px;
+            background: var(--accent);
+            color: white;
+            font-weight: 600;
+            padding: 0.75rem 1.75rem;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .converter button:hover {
+            transform: translateY(-1px);
+        }
+
+        .result {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            th, td {
+                padding: 0.75rem;
+            }
+
+            header {
+                justify-content: center;
+            }
+
+            header button {
+                width: 100%;
+            }
+
+            .converter button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><span>₿</span> نبضة التشفير</h1>
+        <button type="button" id="refresh">تحديث البيانات</button>
+    </header>
+
+    <main>
+        <section class="hero" aria-labelledby="hero-title">
+            <h2 id="hero-title">منصة بسيطة لمتابعة العملات الرقمية وتحويلها بشكل فوري</h2>
+            <p>تعرّف على أهم العملات الرقمية في السوق، تابع مكاسبها وخسائرها اليومية، واحسب قيمة استثماراتك في ثوانٍ معدودة. المنصة خفيفة وسريعة وتعمل مباشرة في المتصفح.</p>
+            <div class="metrics" id="metrics"></div>
+        </section>
+
+        <section class="search-area" aria-labelledby="search-title">
+            <h3 id="search-title">قائمة العملات</h3>
+            <div class="search-input">
+                <input type="search" id="search" placeholder="ابحث عن عملة بالاسم أو الرمز" aria-label="بحث عن العملات">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+                </svg>
+            </div>
+            <div class="status-bar">
+                <span id="status">جاري تحميل البيانات...</span>
+                <span id="updated"></span>
+            </div>
+        </section>
+
+        <section class="coins" aria-live="polite">
+            <table>
+                <thead>
+                    <tr>
+                        <th>العملة</th>
+                        <th>السعر (دولار)</th>
+                        <th>قيمة السوق</th>
+                        <th>حجم التداول 24س</th>
+                        <th>التغير 24س</th>
+                    </tr>
+                </thead>
+                <tbody id="coins"></tbody>
+            </table>
+        </section>
+
+        <section class="converter" aria-labelledby="converter-title">
+            <h3 id="converter-title">محول العملات الفوري</h3>
+            <form id="converter-form">
+                <div class="input-group">
+                    <label for="amount">المبلغ</label>
+                    <input type="number" id="amount" name="amount" placeholder="مثال: 2" min="0" step="any" required>
+                </div>
+                <div class="input-group">
+                    <label for="coin-select">العملة الرقمية</label>
+                    <select id="coin-select" name="coin" required></select>
+                </div>
+                <button type="submit">احسب</button>
+            </form>
+            <div class="result" id="conversion-result" role="status" aria-live="polite"></div>
+        </section>
+    </main>
+
+    <footer>
+        يتم تحديث البيانات من خلال واجهة CoinGecko العامة.
+    </footer>
+
+    <script>
+        const apiUrl = "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1&sparkline=false&price_change_percentage=24h";
+        const statusEl = document.getElementById("status");
+        const updatedEl = document.getElementById("updated");
+        const coinsEl = document.getElementById("coins");
+        const searchEl = document.getElementById("search");
+        const metricsEl = document.getElementById("metrics");
+        const converterForm = document.getElementById("converter-form");
+        const coinSelect = document.getElementById("coin-select");
+        const conversionResult = document.getElementById("conversion-result");
+        const refreshBtn = document.getElementById("refresh");
+
+        let marketData = [];
+        const fallbackData = [
+            {
+                id: "bitcoin",
+                symbol: "btc",
+                name: "Bitcoin",
+                image: "https://assets.coingecko.com/coins/images/1/thumb/bitcoin.png",
+                current_price: 68000,
+                market_cap: 1340000000000,
+                total_volume: 26000000000,
+                price_change_percentage_24h: 2.5
+            },
+            {
+                id: "ethereum",
+                symbol: "eth",
+                name: "Ethereum",
+                image: "https://assets.coingecko.com/coins/images/279/thumb/ethereum.png",
+                current_price: 3500,
+                market_cap: 420000000000,
+                total_volume: 18000000000,
+                price_change_percentage_24h: -1.2
+            },
+            {
+                id: "tether",
+                symbol: "usdt",
+                name: "Tether",
+                image: "https://assets.coingecko.com/coins/images/325/thumb/Tether-logo.png",
+                current_price: 1,
+                market_cap: 112000000000,
+                total_volume: 48000000000,
+                price_change_percentage_24h: 0.01
+            }
+        ];
+
+        const formatCurrency = (value) => new Intl.NumberFormat("ar-SA", {
+            style: "currency",
+            currency: "USD"
+        }).format(value);
+
+        const formatNumber = (value) => new Intl.NumberFormat("ar-SA", {
+            notation: "compact",
+            maximumFractionDigits: 2
+        }).format(value);
+
+        const updateStatus = (message, success = true) => {
+            statusEl.textContent = message;
+            statusEl.style.color = success ? "var(--muted)" : "#f87171";
+        };
+
+        const renderMetrics = (data) => {
+            if (!data.length) {
+                metricsEl.innerHTML = "";
+                return;
+            }
+
+            const totalMarketCap = data.reduce((sum, item) => sum + item.market_cap, 0);
+            const totalVolume = data.reduce((sum, item) => sum + item.total_volume, 0);
+            const topMover = data.reduce((best, item) => {
+                if (!best) return item;
+                return item.price_change_percentage_24h > best.price_change_percentage_24h ? item : best;
+            }, null);
+
+            metricsEl.innerHTML = `
+                <article class="metric-card">
+                    <span>إجمالي القيمة السوقية</span>
+                    <strong>${formatNumber(totalMarketCap)}$</strong>
+                </article>
+                <article class="metric-card">
+                    <span>حجم التداول اليومي</span>
+                    <strong>${formatNumber(totalVolume)}$</strong>
+                </article>
+                <article class="metric-card">
+                    <span>أقوى عملة صاعدة</span>
+                    <strong>${topMover ? topMover.name : "--"}</strong>
+                </article>
+            `;
+        };
+
+        const renderCoins = (data) => {
+            coinsEl.innerHTML = data.map((coin) => `
+                <tr>
+                    <td>
+                        <div class="coin">
+                            <img src="${coin.image}" alt="${coin.name}">
+                            <div>
+                                <strong>${coin.name}</strong>
+                                <div style="color: var(--muted); font-size: 0.85rem;">${coin.symbol.toUpperCase()}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>${formatCurrency(coin.current_price)}</td>
+                    <td>${formatNumber(coin.market_cap)}$</td>
+                    <td>${formatNumber(coin.total_volume)}$</td>
+                    <td class="change ${coin.price_change_percentage_24h >= 0 ? "up" : "down"}">
+                        ${coin.price_change_percentage_24h >= 0 ? "+" : ""}${coin.price_change_percentage_24h.toFixed(2)}%
+                    </td>
+                </tr>
+            `).join("");
+        };
+
+        const updateConverterOptions = (data) => {
+            coinSelect.innerHTML = data.map((coin) => `
+                <option value="${coin.current_price}" data-symbol="${coin.symbol.toUpperCase()}">
+                    ${coin.name} (${coin.symbol.toUpperCase()})
+                </option>
+            `).join("");
+        };
+
+        const filterCoins = (query) => {
+            const normalized = query.trim().toLowerCase();
+            if (!normalized) {
+                renderCoins(marketData);
+                return;
+            }
+
+            const filtered = marketData.filter((coin) =>
+                coin.name.toLowerCase().includes(normalized) ||
+                coin.symbol.toLowerCase().includes(normalized)
+            );
+
+            if (!filtered.length) {
+                coinsEl.innerHTML = `<tr><td colspan="5" style="text-align:center; padding: 2rem; color: var(--muted);">لا توجد نتائج مطابقة</td></tr>`;
+                return;
+            }
+
+            renderCoins(filtered);
+        };
+
+        const fillUI = (data, message = "تم التحديث بنجاح") => {
+            marketData = data;
+            renderMetrics(data);
+            renderCoins(data);
+            updateConverterOptions(data);
+            updateStatus(message);
+            updatedEl.textContent = `آخر تحديث: ${new Intl.DateTimeFormat("ar-SA", {
+                dateStyle: "medium",
+                timeStyle: "short"
+            }).format(new Date())}`;
+        };
+
+        const loadData = async () => {
+            updateStatus("جاري تحميل البيانات...");
+            try {
+                const response = await fetch(apiUrl, { cache: "no-store" });
+                if (!response.ok) {
+                    throw new Error("فشل تحميل البيانات");
+                }
+                const data = await response.json();
+                fillUI(data.slice(0, 12));
+            } catch (error) {
+                console.error(error);
+                fillUI(fallbackData, "تم التحميل من بيانات افتراضية");
+                updateStatus("تعذر الاتصال بواجهة البرمجة. تم عرض بيانات افتراضية.", false);
+            }
+        };
+
+        refreshBtn.addEventListener("click", () => {
+            loadData();
+        });
+
+        searchEl.addEventListener("input", (event) => {
+            filterCoins(event.target.value);
+        });
+
+        converterForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            const formData = new FormData(converterForm);
+            const amount = Number(formData.get("amount"));
+            const price = Number(formData.get("coin"));
+            const selected = coinSelect.selectedOptions[0];
+            const symbol = selected?.dataset.symbol || "";
+
+            if (!Number.isFinite(amount) || !Number.isFinite(price) || amount <= 0) {
+                conversionResult.textContent = "يرجى إدخال قيمة صحيحة";
+                return;
+            }
+
+            const usdValue = amount * price;
+            conversionResult.textContent = `${amount} ${symbol} = ${formatCurrency(usdValue)}`;
+        });
+
+        loadData();
+    </script>
+</body>
+</html>
